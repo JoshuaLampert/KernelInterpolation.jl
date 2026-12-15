@@ -30,8 +30,8 @@ Meshes = "eacbb407-ea5a-433e-ab97-5258b1ca43fa"
 KernelInterpolationMeshesExt = "Meshes"
 
 [compat]
-DiffEqCallbacks = "4"
-ForwardDiff = "0.10.36, 1"
+DiffEqCallbacks = "4.5"
+ForwardDiff = "1.3"
 LinearAlgebra = "1"
 Meshes = "0.60.22"
 NearestNeighbors = "1"
