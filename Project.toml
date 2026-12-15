@@ -31,7 +31,7 @@ KernelInterpolationMeshesExt = "Meshes"
 
 [compat]
 DiffEqCallbacks = "4.5"
-ForwardDiff = "1.3"
+ForwardDiff = "1.3.1"
 LinearAlgebra = "1"
 Meshes = "0.60.22"
 NearestNeighbors = "1"
