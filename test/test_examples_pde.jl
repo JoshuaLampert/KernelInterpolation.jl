@@ -87,7 +87,7 @@ end
 
 @testitem "rbf_fd_poisson_2d_basic.jl" setup=[Setup, AdditionalImports, PDEExamples] begin
     @test_include_example(joinpath(EXAMPLES_DIR, "rbf_fd_poisson_2d_basic.jl"),
-                          l2=0.3091145670601108, linf=0.03593545182808036,
+                          l2=0.30886361585597305, linf=0.03585570847596624,
                           pde_test=true)
 end
 
@@ -99,7 +99,7 @@ end
 ] begin
     @test_include_example(joinpath(EXAMPLES_DIR, "rbf_fd_poisson_2d_basic.jl"),
                           local_basis=RBFFDStandardBasis(),
-                          l2=0.3091145670599337, linf=0.035935451828227466,
+                          l2=0.3088636158559751, linf=0.03585570847596109,
                           pde_test=true)
 end
 
@@ -123,6 +123,6 @@ end
 
 @testitem "rbf_fd_advection_2d_basic.jl" setup=[Setup, AdditionalImports, PDEExamples] begin
     @test_include_example(joinpath(EXAMPLES_DIR, "rbf_fd_advection_2d_basic.jl"),
-                          l2=0.24648672491853177, linf=0.05116013173606859,
+                          l2=0.24651582766201616, linf=0.051045969142489434,
                           pde_test=true)
 end

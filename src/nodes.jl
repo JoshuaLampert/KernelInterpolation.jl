@@ -109,7 +109,7 @@ function separation_distance(nodes::Vector{MVector{Dim, RealT}}) where {Dim, Rea
     # k = 2: the nearest neighbor of each point is the point itself (distance 0); the second
     # is the nearest distinct point, so the global minimum of those second distances is the
     # minimal pairwise distance. This is `O(N log N)` instead of the brute-force `O(N^2)`.
-    _, distances = knn(tree, nodes, 2, true)
+    _, distances = knn(tree, nodes, 2)
     return convert(RealT, 0.5 * minimum(d -> d[2], distances))
 end
 
