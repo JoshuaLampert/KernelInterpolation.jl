@@ -47,8 +47,9 @@ function select_neighbors(tree::KDTree, nodeset::NodeSet, stencil::KNearestNeigh
     k ≤ n || throw(ArgumentError("k=$(k) exceeds nodeset size $(n)"))
     # `knn` returns the `k` nearest neighbors sorted by distance; the center node itself has
     # distance 0 and is therefore always included in its own stencil.
-    indices, _ = knn(tree, nodeset.nodes, k, true)
-    return indices
+    indices, _ = knn(tree, nodeset.nodes, k)
+    # `knn` and `inrange` return a `VectorOfVectors` of views into a single array
+    return convert(Vector{Vector{Int}}, indices)
 end
 
 """
@@ -65,7 +66,7 @@ function select_neighbors(i::Int, nodeset::NodeSet, stencil::KNearestNeighbors)
     tree = KDTree(nodeset.nodes)
     # `knn` returns the `k` nearest neighbors sorted by distance; the center node itself has
     # distance 0 and is therefore always included in its own stencil.
-    neighbor_indices, _ = knn(tree, nodeset[i], k, true)
+    neighbor_indices, _ = knn(tree, nodeset[i], k)
 
     neighbor_nodes = NodeSet(nodeset.nodes[neighbor_indices])
     return (indices = neighbor_indices, nodes = neighbor_nodes)
@@ -109,5 +110,6 @@ function select_neighbors(tree::KDTree, nodeset::NodeSet, stencil::RadiusSearch)
         isempty(ind) &&
             throw(ArgumentError("No neighbors found within radius $(radius) for point index $(i)"))
     end
-    return indices
+    # `knn` and `inrange` return a `VectorOfVectors` of views into a single array
+    return convert(Vector{Vector{Int}}, indices)
 end
